@@ -25,8 +25,7 @@ class FirestoreProfileService {
     });
   }
 
-  Stream<FirestoreDoc> watchProfile(String userId) =>
-      _doc(userId).snapshots();
+  Stream<FirestoreDoc> watchProfile(String userId) => _doc(userId).snapshots();
 
   Future<void> addClass(String userId, String classCode) {
     // merge: true also creates the profile if it's somehow missing.

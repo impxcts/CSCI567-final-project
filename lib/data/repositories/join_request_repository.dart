@@ -51,8 +51,8 @@ class FirestoreJoinRequestRepository implements JoinRequestRepository {
     return _service.watchRequests(groupId).withFriendlyErrors().map((docs) {
       final list = docs.map(_fromDoc).toList();
       final never = DateTime(2100);
-      list.sort((a, b) =>
-          (a.createdAt ?? never).compareTo(b.createdAt ?? never));
+      list.sort(
+          (a, b) => (a.createdAt ?? never).compareTo(b.createdAt ?? never));
       return list;
     });
   }

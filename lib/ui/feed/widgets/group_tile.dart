@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/study_group.dart';
 import '../../../utils/geo.dart';
@@ -23,7 +23,9 @@ class GroupTile extends StatelessWidget {
   String get _who {
     if (group.isHostedBy(userId)) return 'You’re hosting';
     if (group.hasMember(userId)) return 'You’re in';
-    if (group.organizerName.isNotEmpty) return 'Hosted by ${group.organizerName}';
+    if (group.organizerName.isNotEmpty) {
+      return 'Hosted by ${group.organizerName}';
+    }
     return '';
   }
 

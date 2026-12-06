@@ -18,7 +18,8 @@ abstract class AuthRepository extends ChangeNotifier {
   AppUser? get currentUser;
   bool get isSignedIn => currentUser != null;
 
-  Future<Result<void>> signIn({required String email, required String password});
+  Future<Result<void>> signIn(
+      {required String email, required String password});
 
   /// Creates the account, sets the display name and writes the profile.
   Future<Result<void>> signUp({

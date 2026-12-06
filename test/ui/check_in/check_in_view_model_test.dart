@@ -49,7 +49,8 @@ void main() {
   });
 
   test('too far away explains the distance', () async {
-    location.next = FakeLocationRepository.at(39.731040, -121.845382, time: now);
+    location.next =
+        FakeLocationRepository.at(39.731040, -121.845382, time: now);
     await vm.checkLocation.execute();
     expect(vm.locationConfirmed, isFalse);
     expect(vm.readingProblem, contains('away'));

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../utils/validators.dart';
@@ -72,7 +72,8 @@ class _SignUpScreenState extends State<SignUpScreen>
                   builder: (context, _) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('Join StudySpot to find and post study groups.'),
+                      const Text(
+                          'Join StudySpot to find and post study groups.'),
                       const SizedBox(height: 24),
                       TextFormField(
                         controller: _nameController,

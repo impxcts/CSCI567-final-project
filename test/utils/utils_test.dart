@@ -33,8 +33,12 @@ void main() {
 
     test('start time cannot be in the past', () {
       final now = DateTime(2026, 12, 5, 16);
-      expect(Validators.startTime(now.add(const Duration(hours: 1)), now: now), isNull);
-      expect(Validators.startTime(now.subtract(const Duration(hours: 1)), now: now), isNotNull);
+      expect(Validators.startTime(now.add(const Duration(hours: 1)), now: now),
+          isNull);
+      expect(
+          Validators.startTime(now.subtract(const Duration(hours: 1)),
+              now: now),
+          isNotNull);
     });
   });
 

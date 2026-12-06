@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/loading_button.dart';
 import '../view_models/group_details_view_model.dart';
@@ -58,7 +58,8 @@ class JoinPanel extends StatelessWidget {
     }
     return ActionPanel(
       icon: Icons.group_add_outlined,
-      text: 'Want to study with this group? The organizer will see your request.',
+      text:
+          'Want to study with this group? The organizer will see your request.',
       button: LoadingButton(
         label: 'Request to join',
         icon: Icons.send,

@@ -33,7 +33,8 @@ class FeedViewModel extends ChangeNotifier {
       notifyListeners();
     }, onError: (Object e) {
       _loading = false;
-      _error = e is AppException ? e : const AppException('Could not load groups.');
+      _error =
+          e is AppException ? e : const AppException('Could not load groups.');
       notifyListeners();
     });
 

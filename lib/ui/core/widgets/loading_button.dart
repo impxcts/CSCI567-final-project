@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The main action button, with a spinner while its command runs.
 class LoadingButton extends StatelessWidget {

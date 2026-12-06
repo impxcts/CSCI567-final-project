@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An icon and a line of text, like a pin icon next to "Meriam Library, 3rd floor".
 class DetailRow extends StatelessWidget {

@@ -45,7 +45,8 @@ class StudyGroup {
   bool get isCheckedIn => status == GroupStatus.active;
   bool get isEnded => status == GroupStatus.ended;
   bool isHostedBy(String? userId) => userId != null && userId == organizerId;
-  bool hasMember(String? userId) => userId != null && memberIds.contains(userId);
+  bool hasMember(String? userId) =>
+      userId != null && memberIds.contains(userId);
 
   /// "csci  567" and "CSCI 567" become the same class.
   static String normalizeClassCode(String raw) =>
@@ -98,9 +99,20 @@ class StudyGroup {
       other.checkedInAt == checkedInAt;
 
   @override
-  int get hashCode => Object.hash(id, classCode, title, details, locationName,
-      location, startTime, organizerId, organizerName,
-      Object.hashAll(memberIds), status, checkInId, checkedInAt);
+  int get hashCode => Object.hash(
+      id,
+      classCode,
+      title,
+      details,
+      locationName,
+      location,
+      startTime,
+      organizerId,
+      organizerName,
+      Object.hashAll(memberIds),
+      status,
+      checkInId,
+      checkedInAt);
 }
 
 /// What the create screen collects. The repository adds the id, organizer,

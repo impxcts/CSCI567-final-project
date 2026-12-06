@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A small rounded label like "Meeting now". Status is always written out in
 /// words, never shown by color alone.
@@ -24,9 +24,8 @@ class StatusChip extends StatelessWidget {
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
-          color: highlighted
-              ? colors.onPrimaryContainer
-              : colors.onSurfaceVariant,
+          color:
+              highlighted ? colors.onPrimaryContainer : colors.onSurfaceVariant,
         ),
       ),
     );

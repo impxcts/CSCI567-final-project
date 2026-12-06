@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -126,7 +126,8 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen>
               itemBuilder: (_) => [
                 if (group.isCheckedIn)
                   const PopupMenuItem(value: 'end', child: Text('End session')),
-                const PopupMenuItem(value: 'delete', child: Text('Delete group')),
+                const PopupMenuItem(
+                    value: 'delete', child: Text('Delete group')),
               ],
             ),
         ],
@@ -134,8 +135,12 @@ class _GroupDetailsScreenState extends State<GroupDetailsScreen>
       body: SafeArea(
         child: ListenableBuilder(
           listenable: Listenable.merge([
-            vm.requestToJoin, vm.cancelRequest, vm.leave, vm.accept,
-            vm.decline, vm.endSession,
+            vm.requestToJoin,
+            vm.cancelRequest,
+            vm.leave,
+            vm.accept,
+            vm.decline,
+            vm.endSession,
           ]),
           builder: (context, _) => ListView(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),

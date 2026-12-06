@@ -24,8 +24,8 @@ class SignUpViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<Result<void>> _signUp(SignUpForm form) => _auth.signUp(
-      name: form.name, email: form.email, password: form.password);
+  Future<Result<void>> _signUp(SignUpForm form) =>
+      _auth.signUp(name: form.name, email: form.email, password: form.password);
 
   @override
   void dispose() {

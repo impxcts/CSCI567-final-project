@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An icon, a message and an optional button, centered. Used for empty,
 /// error and "not found" states so no screen is ever just blank.

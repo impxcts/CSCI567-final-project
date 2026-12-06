@@ -39,8 +39,8 @@ class FirestoreUserProfileRepository implements UserProfileRepository {
   Future<Result<void>> addClass(String classCode) async {
     final user = _auth.currentUser;
     if (user == null) return const Result.failure(AppException.signedOut);
-    return guard(() => _service.addClass(
-        user.id, StudyGroup.normalizeClassCode(classCode)));
+    return guard(() =>
+        _service.addClass(user.id, StudyGroup.normalizeClassCode(classCode)));
   }
 
   @override

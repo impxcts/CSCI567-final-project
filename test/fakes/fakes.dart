@@ -24,7 +24,8 @@ Future<void> settle() => Future<void>.delayed(Duration.zero);
 const ok = Result<void>.ok(null);
 
 class FakeAuthRepository extends AuthRepository {
-  FakeAuthRepository([this._user = const AppUser(id: 'me', displayName: 'Jesse')]);
+  FakeAuthRepository(
+      [this._user = const AppUser(id: 'me', displayName: 'Jesse')]);
 
   AppUser? _user;
   Result<void> nextResult = ok;
@@ -39,7 +40,8 @@ class FakeAuthRepository extends AuthRepository {
   }
 
   @override
-  Future<Result<void>> signIn({required String email, required String password}) async {
+  Future<Result<void>> signIn(
+      {required String email, required String password}) async {
     calls.add('signIn:$email');
     return nextResult;
   }

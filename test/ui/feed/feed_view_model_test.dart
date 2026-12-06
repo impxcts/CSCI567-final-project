@@ -17,8 +17,9 @@ void main() {
   setUp(() {
     groups = FakeStudyGroupRepository();
     profile = FakeUserProfileRepository();
-    location = FakeLocationRepository(
-        FakeLocationRepository.at(39.731040, -121.845382, time: start)); // Holt Hall
+    location = FakeLocationRepository(FakeLocationRepository.at(
+        39.731040, -121.845382,
+        time: start)); // Holt Hall
     vm = FeedViewModel(
       auth: FakeAuthRepository(),
       groups: groups,

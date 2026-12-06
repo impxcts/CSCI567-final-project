@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -56,7 +56,8 @@ class _CheckInScreenState extends State<CheckInScreen>
       appBar: AppBar(title: const Text('Check in')),
       body: SafeArea(
         child: ListenableBuilder(
-          listenable: Listenable.merge([vm.checkLocation, vm.takePhoto, vm.submit]),
+          listenable:
+              Listenable.merge([vm.checkLocation, vm.takePhoto, vm.submit]),
           builder: (context, _) => ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -66,7 +67,8 @@ class _CheckInScreenState extends State<CheckInScreen>
               Text(group.locationName),
               if (blocking != null) ...[
                 const SizedBox(height: 12),
-                _Notice(icon: Icons.info_outline, text: blocking, isError: true),
+                _Notice(
+                    icon: Icons.info_outline, text: blocking, isError: true),
               ],
               const SizedBox(height: 20),
               _Step(
@@ -117,7 +119,8 @@ class _LocationStep extends StatelessWidget {
           _Notice(
             icon: problem == null ? Icons.check_circle : Icons.cancel,
             isError: problem != null,
-            text: problem ?? 'You’re ${formatDistance(distance)} away. Good to go!',
+            text: problem ??
+                'You’re ${formatDistance(distance)} away. Good to go!',
           ),
         if (position != null)
           Padding(
@@ -151,7 +154,8 @@ class _PhotoStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Snap your group or your table so others can see it’s real.'),
+        const Text(
+            'Snap your group or your table so others can see it’s real.'),
         if (kIsWeb)
           Padding(
             padding: const EdgeInsets.only(top: 4),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The app's look in one place (was inline in main.dart).
 abstract final class AppTheme {

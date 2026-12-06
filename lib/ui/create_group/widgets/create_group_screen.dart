@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -141,7 +141,8 @@ class _CreateGroupScreenState extends State<CreateGroupScreen>
                       for (final spot in vm.spots)
                         DropdownMenuItem(
                           value: spot,
-                          child: Text(spot.name, overflow: TextOverflow.ellipsis),
+                          child:
+                              Text(spot.name, overflow: TextOverflow.ellipsis),
                         ),
                     ],
                     onChanged: vm.selectSpot,

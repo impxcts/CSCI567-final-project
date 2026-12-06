@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
@@ -35,7 +34,9 @@ class CheckInViewModel extends ChangeNotifier {
       notifyListeners();
     }, onError: (Object e) {
       _loading = false;
-      _error = e is AppException ? e : const AppException('Could not load this group.');
+      _error = e is AppException
+          ? e
+          : const AppException('Could not load this group.');
       notifyListeners();
     });
   }

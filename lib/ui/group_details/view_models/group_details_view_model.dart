@@ -35,8 +35,10 @@ class GroupDetailsViewModel extends ChangeNotifier {
     requestToJoin = Command0<void>(() => _requests.request(groupId));
     cancelRequest = Command0<void>(() => _requests.cancel(groupId));
     leave = Command0<void>(() => _requests.leave(groupId));
-    accept = Command1<void, String>((userId) => _requests.accept(groupId, userId));
-    decline = Command1<void, String>((userId) => _requests.decline(groupId, userId));
+    accept =
+        Command1<void, String>((userId) => _requests.accept(groupId, userId));
+    decline =
+        Command1<void, String>((userId) => _requests.decline(groupId, userId));
     endSession = Command0<void>(() => _groups.endSession(groupId));
     delete = Command0<void>(() => _groups.delete(groupId));
     openInMaps = Command0<void>(_openInMaps);
@@ -91,7 +93,8 @@ class GroupDetailsViewModel extends ChangeNotifier {
   String? get _userId => _auth.currentUser?.id;
   bool get isHost => _group?.isHostedBy(_userId) ?? false;
   bool get isMember =>
-      (_group?.hasMember(_userId) ?? false) || (_myRequest?.isAccepted ?? false);
+      (_group?.hasMember(_userId) ?? false) ||
+      (_myRequest?.isAccepted ?? false);
 
   List<JoinRequest> get pendingRequests =>
       _allRequests.where((r) => r.isPending).toList();
@@ -107,7 +110,13 @@ class GroupDetailsViewModel extends ChangeNotifier {
 
   /// True while any join or organizer action is running.
   bool get busy => [
-        requestToJoin, cancelRequest, leave, accept, decline, endSession, delete
+        requestToJoin,
+        cancelRequest,
+        leave,
+        accept,
+        decline,
+        endSession,
+        delete
       ].any((command) => command.running);
 
   // ---- Live updates ----------------------------------------------------------
@@ -151,7 +160,8 @@ class GroupDetailsViewModel extends ChangeNotifier {
   Future<Result<void>> _openInMaps() async {
     final spot = _group?.location;
     if (spot == null) {
-      return const Result.failure(AppException('This group has no map location.'));
+      return const Result.failure(
+          AppException('This group has no map location.'));
     }
     return _maps.openPlace(spot);
   }
@@ -159,7 +169,8 @@ class GroupDetailsViewModel extends ChangeNotifier {
   Future<Result<void>> _openDirections() async {
     final spot = _group?.location;
     if (spot == null) {
-      return const Result.failure(AppException('This group has no map location.'));
+      return const Result.failure(
+          AppException('This group has no map location.'));
     }
     return _maps.openWalkingDirections(spot);
   }
@@ -172,8 +183,15 @@ class GroupDetailsViewModel extends ChangeNotifier {
     _requestsSub?.cancel();
     _checkInSub?.cancel();
     for (final command in [
-      requestToJoin, cancelRequest, leave, accept, decline,
-      endSession, delete, openInMaps, openDirections,
+      requestToJoin,
+      cancelRequest,
+      leave,
+      accept,
+      decline,
+      endSession,
+      delete,
+      openInMaps,
+      openDirections,
     ]) {
       command.dispose();
     }

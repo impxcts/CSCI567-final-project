@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 
 import '../utils/app_exception.dart';
 import '../utils/result.dart';
@@ -14,7 +13,9 @@ AppException toAppException(Object error) {
     final message = switch (error.code) {
       'invalid-email' => 'That email address doesn’t look right.',
       'user-disabled' => 'This account has been disabled.',
-      'user-not-found' || 'wrong-password' || 'invalid-credential' =>
+      'user-not-found' ||
+      'wrong-password' ||
+      'invalid-credential' =>
         'Incorrect email or password.',
       'email-already-in-use' => 'An account with that email already exists.',
       'weak-password' =>

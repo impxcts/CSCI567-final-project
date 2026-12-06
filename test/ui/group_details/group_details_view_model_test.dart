@@ -57,7 +57,8 @@ void main() {
 
     test('is a member once accepted', () async {
       final vm = makeVm(userId: 'student');
-      groups.single.add(sampleGroup(start: start, memberIds: ['host', 'student']));
+      groups.single
+          .add(sampleGroup(start: start, memberIds: ['host', 'student']));
       await settle();
       expect(vm.isMember, isTrue);
 
@@ -93,8 +94,8 @@ void main() {
     });
 
     test('can check in only inside the time window', () async {
-      final early = makeVm(
-          userId: 'host', now: start.subtract(const Duration(hours: 1)));
+      final early =
+          makeVm(userId: 'host', now: start.subtract(const Duration(hours: 1)));
       groups.single.add(sampleGroup(start: start));
       await settle();
       expect(early.checkInWindowProblem, isNotNull);
@@ -109,8 +110,8 @@ void main() {
 
   test('shows the check-in photo once the group is checked in', () async {
     final vm = makeVm(userId: 'student');
-    groups.single.add(sampleGroup(
-        start: start, status: GroupStatus.active, checkInId: 'c1'));
+    groups.single.add(
+        sampleGroup(start: start, status: GroupStatus.active, checkInId: 'c1'));
     await settle();
     checkIns.checkIns.add(CheckIn(
       id: 'c1',

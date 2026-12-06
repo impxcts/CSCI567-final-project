@@ -36,16 +36,49 @@ class CampusLocationRepository {
   static const _library = GeoCoordinate(39.728066, -121.846302);
 
   static const _spots = <CampusLocation>[
-    CampusLocation(id: 'library-1', name: 'Meriam Library, 1st floor', coordinate: _library),
-    CampusLocation(id: 'library-2', name: 'Meriam Library, 2nd floor', coordinate: _library),
-    CampusLocation(id: 'library-3', name: 'Meriam Library, 3rd floor', coordinate: _library),
-    CampusLocation(id: 'library-4', name: 'Meriam Library, 4th floor', coordinate: _library),
-    CampusLocation(id: 'bmu', name: 'Bell Memorial Union (BMU)', coordinate: GeoCoordinate(39.728004, -121.844983)),
-    CampusLocation(id: 'ssc', name: 'Student Services Center (Student Learning Center)', coordinate: GeoCoordinate(39.727178, -121.845970)),
-    CampusLocation(id: 'ocnl', name: "O'Connell Technology Center (OCNL)", coordinate: GeoCoordinate(39.727683, -121.847750)),
-    CampusLocation(id: 'science', name: 'Science Building', coordinate: GeoCoordinate(39.728486, -121.847484)),
-    CampusLocation(id: 'arts', name: 'Arts and Humanities Building', coordinate: GeoCoordinate(39.729063, -121.843134)),
-    CampusLocation(id: 'holt', name: 'Holt Hall', coordinate: GeoCoordinate(39.731040, -121.845382)),
-    CampusLocation(id: 'selvesters', name: "Selvester's Cafe-by-the-Creek", coordinate: GeoCoordinate(39.730980, -121.843278)),
+    CampusLocation(
+        id: 'library-1',
+        name: 'Meriam Library, 1st floor',
+        coordinate: _library),
+    CampusLocation(
+        id: 'library-2',
+        name: 'Meriam Library, 2nd floor',
+        coordinate: _library),
+    CampusLocation(
+        id: 'library-3',
+        name: 'Meriam Library, 3rd floor',
+        coordinate: _library),
+    CampusLocation(
+        id: 'library-4',
+        name: 'Meriam Library, 4th floor',
+        coordinate: _library),
+    CampusLocation(
+        id: 'bmu',
+        name: 'Bell Memorial Union (BMU)',
+        coordinate: GeoCoordinate(39.728004, -121.844983)),
+    CampusLocation(
+        id: 'ssc',
+        name: 'Student Services Center (Student Learning Center)',
+        coordinate: GeoCoordinate(39.727178, -121.845970)),
+    CampusLocation(
+        id: 'ocnl',
+        name: "O'Connell Technology Center (OCNL)",
+        coordinate: GeoCoordinate(39.727683, -121.847750)),
+    CampusLocation(
+        id: 'science',
+        name: 'Science Building',
+        coordinate: GeoCoordinate(39.728486, -121.847484)),
+    CampusLocation(
+        id: 'arts',
+        name: 'Arts and Humanities Building',
+        coordinate: GeoCoordinate(39.729063, -121.843134)),
+    CampusLocation(
+        id: 'holt',
+        name: 'Holt Hall',
+        coordinate: GeoCoordinate(39.731040, -121.845382)),
+    CampusLocation(
+        id: 'selvesters',
+        name: "Selvester's Cafe-by-the-Creek",
+        coordinate: GeoCoordinate(39.730980, -121.843278)),
   ];
 }

@@ -33,5 +33,6 @@ class CheckIn {
       other.createdAt == createdAt;
 
   @override
-  int get hashCode => Object.hash(id, distanceMeters, accuracyMeters, createdAt);
+  int get hashCode =>
+      Object.hash(id, distanceMeters, accuracyMeters, createdAt);
 }

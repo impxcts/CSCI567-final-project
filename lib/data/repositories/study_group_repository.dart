@@ -66,8 +66,8 @@ class FirestoreStudyGroupRepository implements StudyGroupRepository {
           'title': draft.title.trim(),
           'details': draft.details.trim(),
           'locationName': draft.spot.name,
-          'location': GeoPoint(draft.spot.coordinate.latitude,
-              draft.spot.coordinate.longitude),
+          'location': GeoPoint(
+              draft.spot.coordinate.latitude, draft.spot.coordinate.longitude),
           'startTime': Timestamp.fromDate(draft.startTime),
           'organizerId': user.id,
           'organizerName': user.displayName,
@@ -113,7 +113,8 @@ StudyGroup studyGroupFromDoc(FirestoreDoc doc) {
     startTime: start is Timestamp ? start.toDate() : DateTime.now(),
     organizerId: text(data['organizerId']),
     organizerName: text(data['organizerName']),
-    memberIds: members is List ? members.whereType<String>().toList() : const [],
+    memberIds:
+        members is List ? members.whereType<String>().toList() : const [],
     status: status is String
         ? (GroupStatus.values.asNameMap()[status] ?? GroupStatus.scheduled)
         : GroupStatus.scheduled,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -26,7 +26,8 @@ class _LoginScreenState extends State<LoginScreen>
     super.initState();
     final vm = context.read<LoginViewModel>();
     watchCommand(vm.login); // errors only; success is handled by the router
-    watchCommand(vm.resetPassword, successMessage: 'Password reset email sent.');
+    watchCommand(vm.resetPassword,
+        successMessage: 'Password reset email sent.');
   }
 
   @override
@@ -135,8 +136,9 @@ class _LoginScreenState extends State<LoginScreen>
                           children: [
                             const Text('Don’t have an account?'),
                             TextButton(
-                              onPressed:
-                                  busy ? null : () => context.push(Routes.signUp),
+                              onPressed: busy
+                                  ? null
+                                  : () => context.push(Routes.signUp),
                               child: const Text('Sign up'),
                             ),
                           ],
