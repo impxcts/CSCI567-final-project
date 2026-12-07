@@ -13,6 +13,16 @@ void main() {
       expect(Validators.email('  jesse@csuchico.edu  '), isNull);
     });
 
+    test('only Chico State emails are accepted', () {
+      expect(
+          Validators.email('jesse@gmail.com'), 'Use your @csuchico.edu email');
+      expect(Validators.email('jesse@notcsuchico.edu'), isNotNull);
+      expect(Validators.email('jesse@csuchico.edu.example.com'), isNotNull);
+      expect(Validators.email('Jesse@CSUChico.edu'), isNull);
+      expect(Validators.isSchoolEmail(' jesse@csuchico.edu '), isTrue);
+      expect(Validators.isSchoolEmail(null), isFalse);
+    });
+
     test('password needs at least 6 characters', () {
       expect(Validators.password('12345'), isNotNull);
       expect(Validators.password('123456'), isNull);
