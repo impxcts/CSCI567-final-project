@@ -63,7 +63,7 @@ class FirestoreJoinRequestRepository implements JoinRequestRepository {
     if (user == null) return const Result.failure(AppException.signedOut);
     return guard(() => _service.createRequest(groupId, user.id, {
           'userId': user.id,
-          'userName': user.displayName,
+          'userName': user.username,
           'status': JoinStatus.pending.name,
           'createdAt': FieldValue.serverTimestamp(),
         }));

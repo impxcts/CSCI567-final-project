@@ -70,7 +70,7 @@ class FirestoreStudyGroupRepository implements StudyGroupRepository {
               draft.spot.coordinate.latitude, draft.spot.coordinate.longitude),
           'startTime': Timestamp.fromDate(draft.startTime),
           'organizerId': user.id,
-          'organizerName': user.displayName,
+          'organizerName': user.username,
           'memberIds': [user.id],
           'status': GroupStatus.scheduled.name,
           'checkInId': null,

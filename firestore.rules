@@ -21,13 +21,73 @@ service cloud.firestore {
       return signedIn() && groupDoc(groupId).data.organizerId == request.auth.uid;
     }
 
+    // The signed-in person's username, from their profile. Rules can read
+    // any document, even private ones, so this works with owner-only reads.
+    // Fails (and so denies) if they haven't picked a username yet.
+    function myUsername() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username;
+    }
+
     // ------------------------------------------------------------------
-    // Profiles: each user can create and edit only their own.
-    // Any signed-in user can read profiles.
+    // Usernames: usernames/{username} -> { uid }
+    // One document per username, so two people can never have the same one.
+    // ------------------------------------------------------------------
+    match /usernames/{username} {
+      // Anyone can check if a name is taken (sign-up does this before the
+      // account exists). Single lookups only: listing every name is not allowed.
+      allow get: if true;
+
+      // Claim a free name for yourself, at the same moment your profile
+      // gets it (see the users rules). No updates or deletes, so a name
+      // can't be taken over or released.
+      allow create: if signedIn()
+        && username.matches('^[a-z][a-z0-9_]{2,19}$')
+        && !(username in ['admin', 'administrator', 'moderator', 'mod', 'staff',
+                          'support', 'help', 'official', 'studyspot', 'chicostate',
+                          'csuchico', 'system', 'root', 'null', 'undefined'])
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username == username;
+    }
+
+    // ------------------------------------------------------------------
+    // Profiles: private to their owner.
+    // The app only ever reads your own profile (your class list). Names
+    // other people see are copied into groups and join requests, so no
+    // one needs to read anyone else's profile.
     // ------------------------------------------------------------------
     match /users/{userId} {
-      allow read: if signedIn();
-      allow create, update: if signedIn() && request.auth.uid == userId;
+      function isOwner() {
+        return signedIn() && request.auth.uid == userId;
+      }
+
+      // A username on a profile must be reserved to this same person in
+      // usernames/ by the end of the write.
+      function ownsUsername(name) {
+        return name is string
+          && getAfter(/databases/$(database)/documents/usernames/$(name)).data.uid == request.auth.uid;
+      }
+
+      function validProfile(p) {
+        return (!('username' in p) || ownsUsername(p.username))
+          && (!('classes' in p) || (p.classes is list && p.classes.size() <= 30));
+      }
+
+      allow read: if isOwner();
+
+      // Only these fields, so nothing extra (like an email or real name)
+      // can be stored.
+      allow create: if isOwner()
+        && request.resource.data.keys().hasOnly(['username', 'classes', 'createdAt'])
+        && validProfile(request.resource.data);
+
+      // After sign-up you can change your class list. A username can be
+      // added once (for older accounts) and never changed.
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['classes', 'username'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['username'])
+            || !('username' in resource.data))
+        && validProfile(request.resource.data);
     }
 
     // ------------------------------------------------------------------
@@ -53,7 +113,7 @@ service cloud.firestore {
                                  'organizerName', 'memberIds', 'status',
                                  'checkInId', 'checkedInAt', 'createdAt'])
           && g.organizerId == request.auth.uid
-          && g.organizerName is string
+          && g.organizerName == myUsername()
           && g.classCode is string && g.classCode.size() > 0 && g.classCode.size() <= 20
           && g.title is string && g.title.size() > 0 && g.title.size() <= 80
           && g.details is string && g.details.size() <= 300
@@ -72,6 +132,7 @@ service cloud.firestore {
         return signedIn()
           && before.organizerId == request.auth.uid
           && after.organizerId == before.organizerId
+          && after.organizerName == before.organizerName
           && after.location == before.location
           && after.startTime == before.startTime
           // Becoming "active" requires the check-in document to exist.
@@ -106,7 +167,7 @@ service cloud.firestore {
           && request.auth.uid == userId
           && request.resource.data.keys().hasOnly(['userId', 'userName', 'status', 'createdAt'])
           && request.resource.data.userId == userId
-          && request.resource.data.userName is string
+          && request.resource.data.userName == myUsername()
           && request.resource.data.status == 'pending'
           && groupDoc(groupId).data.organizerId != request.auth.uid
           && groupDoc(groupId).data.status != 'ended';

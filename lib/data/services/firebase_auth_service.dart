@@ -23,9 +23,6 @@ class FirebaseAuthService {
     return credential.user!;
   }
 
-  Future<void> updateDisplayName(User user, String name) =>
-      user.updateDisplayName(name);
-
   Future<void> sendPasswordReset(String email) =>
       _auth.sendPasswordResetEmail(email: email);
 

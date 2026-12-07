@@ -13,6 +13,9 @@ class AppException implements Exception {
   static const signedOut =
       AppException('Your session expired. Please log in again.');
 
+  static const usernameTaken =
+      AppException('That username is taken. Try another one.');
+
   @override
   String toString() => userMessage;
 }
