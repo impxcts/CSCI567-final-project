@@ -41,7 +41,7 @@ The arrows only point down. A screen never calls a repository, and a view model 
 
 ## Testing
 
-`test/fakes/fakes.dart` has an in-memory version of every repository. View model tests create a view model with fakes, push events through fake streams, run commands, and check the state. None of the 60 tests need Firebase, a device or a network.
+`test/fakes/fakes.dart` has an in-memory version of every repository. View model tests create a view model with fakes, push events through fake streams, run commands, and check the state. None of the 64 tests need Firebase, a device or a network.
 
 | Folder | What it covers |
 |---|---|

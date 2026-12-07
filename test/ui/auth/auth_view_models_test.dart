@@ -1,4 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:studyspot/data/repositories/auth_repository.dart';
+import 'package:studyspot/domain/models/app_user.dart';
+import 'package:studyspot/ui/account/view_models/account_view_model.dart';
+import 'package:studyspot/ui/auth/view_models/choose_username_view_model.dart';
 import 'package:studyspot/ui/auth/view_models/login_view_model.dart';
 import 'package:studyspot/ui/auth/view_models/sign_up_view_model.dart';
 import 'package:studyspot/utils/app_exception.dart';
@@ -44,10 +48,45 @@ void main() {
     expect(vm.hidePassword, isFalse);
   });
 
-  test('sign up passes the form to the repository', () async {
+  test('sign up passes the username to the repository', () async {
     final vm = SignUpViewModel(auth: auth);
-    await vm.signUp.execute(
-        (name: 'Jesse', email: 'jesse@csuchico.edu', password: 'secret1'));
-    expect(auth.calls, ['signUp:Jesse']);
+    await vm.signUp.execute((
+      username: 'jesse_o',
+      email: 'jesse@csuchico.edu',
+      password: 'secret1'
+    ));
+    expect(auth.calls, ['signUp:jesse_o']);
+  });
+
+  test('a taken username shows a friendly message', () async {
+    auth.nextResult = const Result.failure(AppException.usernameTaken);
+    final vm = SignUpViewModel(auth: auth);
+    await vm.signUp.execute((
+      username: 'jesse_o',
+      email: 'jesse@csuchico.edu',
+      password: 'secret1'
+    ));
+    expect((vm.signUp.result as Failure<void>).error.userMessage,
+        'That username is taken. Try another one.');
+  });
+
+  test('an older account can pick a username or sign out', () async {
+    final older = FakeAuthRepository(const AppUser(id: 'old', username: ''))
+      ..statusOverride = AccountStatus.needsUsername;
+    expect(older.currentUser, isNull, reason: 'app stays locked until then');
+
+    final vm = ChooseUsernameViewModel(auth: older);
+    await vm.save.execute('jesse_o');
+    await vm.signOut.execute();
+    expect(older.calls, ['chooseUsername:jesse_o', 'signOut']);
+  });
+
+  test('account page shows username, email and account ID', () {
+    final vm = AccountViewModel(
+        auth: FakeAuthRepository(
+            const AppUser(id: 'uid123', username: 'jesse_o')));
+    expect(vm.username, 'jesse_o');
+    expect(vm.email, 'jesse@csuchico.edu');
+    expect(vm.accountId, 'uid123');
   });
 }

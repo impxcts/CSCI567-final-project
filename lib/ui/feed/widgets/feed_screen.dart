@@ -46,6 +46,11 @@ class _FeedScreenState extends State<FeedScreen>
             onPressed: () => context.push(Routes.myClasses),
           ),
           IconButton(
+            tooltip: 'Account',
+            icon: const Icon(Icons.account_circle_outlined),
+            onPressed: () => context.push(Routes.account),
+          ),
+          IconButton(
             tooltip: 'Sign out',
             icon: const Icon(Icons.logout),
             onPressed: vm.signOut.execute,

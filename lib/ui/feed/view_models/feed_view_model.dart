@@ -69,7 +69,7 @@ class FeedViewModel extends ChangeNotifier {
   FeedSort get sort => _sort;
   List<String> get myClasses => _myClasses;
   String? get userId => _auth.currentUser?.id;
-  String get greetingName => _auth.currentUser?.displayName ?? 'there';
+  String get greetingName => _auth.currentUser?.username ?? 'there';
 
   /// The filter is on but there are no classes to filter by.
   bool get needsClasses => _onlyMyClasses && _myClasses.isEmpty;

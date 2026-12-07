@@ -24,15 +24,28 @@ Future<void> settle() => Future<void>.delayed(Duration.zero);
 const ok = Result<void>.ok(null);
 
 class FakeAuthRepository extends AuthRepository {
-  FakeAuthRepository(
-      [this._user = const AppUser(id: 'me', displayName: 'Jesse')]);
+  FakeAuthRepository([this._user = const AppUser(id: 'me', username: 'jesse')]);
 
   AppUser? _user;
   Result<void> nextResult = ok;
   final calls = <String>[];
 
+  /// Set to test the loading and needs-username states.
+  AccountStatus? statusOverride;
+
   @override
-  AppUser? get currentUser => _user;
+  AccountStatus get status =>
+      statusOverride ??
+      (_user == null ? AccountStatus.signedOut : AccountStatus.ready);
+
+  @override
+  AppUser? get currentUser => status == AccountStatus.ready ? _user : null;
+
+  @override
+  String? get accountId => _user?.id;
+
+  @override
+  String? get email => _user == null ? null : 'jesse@csuchico.edu';
 
   set user(AppUser? value) {
     _user = value;
@@ -48,11 +61,17 @@ class FakeAuthRepository extends AuthRepository {
 
   @override
   Future<Result<void>> signUp({
-    required String name,
+    required String username,
     required String email,
     required String password,
   }) async {
-    calls.add('signUp:$name');
+    calls.add('signUp:$username');
+    return nextResult;
+  }
+
+  @override
+  Future<Result<void>> chooseUsername(String username) async {
+    calls.add('chooseUsername:$username');
     return nextResult;
   }
 

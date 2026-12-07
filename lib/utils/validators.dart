@@ -6,13 +6,52 @@ class Validators {
   // Limits match firestore.rules, so the server never rejects a post
   // that the form allowed.
   static const maxClassCodeLength = 20;
+
+  // Usernames: 3 to 20 characters, lowercase letters, numbers and
+  // underscores, starting with a letter. Same pattern as firestore.rules.
+  static final _usernamePattern = RegExp(r'^[a-z][a-z0-9_]{2,19}$');
+
+  /// Names nobody can take, so no one can pose as the app or the school.
+  /// The same list is in firestore.rules.
+  static const reservedUsernames = {
+    'admin',
+    'administrator',
+    'moderator',
+    'mod',
+    'staff',
+    'support',
+    'help',
+    'official',
+    'studyspot',
+    'chicostate',
+    'csuchico',
+    'system',
+    'root',
+    'null',
+    'undefined',
+  };
+
+  /// How usernames are stored: no spaces, no "@", all lowercase.
+  /// "@Jesse_O " and "jesse_o" are the same username.
+  static String normalizeUsername(String value) {
+    final v = value.trim().toLowerCase();
+    return v.startsWith('@') ? v.substring(1) : v;
+  }
+
   static const maxTitleLength = 80;
   static const maxDetailsLength = 300;
 
   // ---- Accounts ----
 
-  static String? name(String? value) {
-    if ((value ?? '').trim().isEmpty) return 'Enter your name';
+  static String? username(String? value) {
+    final v = normalizeUsername(value ?? '');
+    if (v.isEmpty) return 'Pick a username';
+    if (v.length < 3 || v.length > 20) return 'Use 3 to 20 characters';
+    if (!RegExp(r'^[a-z]').hasMatch(v)) return 'Start with a letter';
+    if (!_usernamePattern.hasMatch(v)) {
+      return 'Use only letters, numbers and underscores';
+    }
+    if (reservedUsernames.contains(v)) return 'That username isn’t available';
     return null;
   }
 

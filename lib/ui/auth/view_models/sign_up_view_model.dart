@@ -4,7 +4,7 @@ import '../../../data/repositories/auth_repository.dart';
 import '../../../utils/command.dart';
 import '../../../utils/result.dart';
 
-typedef SignUpForm = ({String name, String email, String password});
+typedef SignUpForm = ({String username, String email, String password});
 
 class SignUpViewModel extends ChangeNotifier {
   SignUpViewModel({required AuthRepository auth}) : _auth = auth {
@@ -24,8 +24,8 @@ class SignUpViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<Result<void>> _signUp(SignUpForm form) =>
-      _auth.signUp(name: form.name, email: form.email, password: form.password);
+  Future<Result<void>> _signUp(SignUpForm form) => _auth.signUp(
+      username: form.username, email: form.email, password: form.password);
 
   @override
   void dispose() {

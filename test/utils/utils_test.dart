@@ -18,9 +18,21 @@ void main() {
       expect(Validators.password('123456'), isNull);
     });
 
-    test('name cannot be blank', () {
-      expect(Validators.name('   '), isNotNull);
-      expect(Validators.name('Jesse'), isNull);
+    test('usernames: 3 to 20 letters, numbers or _, starting with a letter',
+        () {
+      expect(Validators.username(''), isNotNull);
+      expect(Validators.username('jo'), isNotNull);
+      expect(Validators.username('a' * 21), isNotNull);
+      expect(Validators.username('1jesse'), isNotNull);
+      expect(Validators.username('jesse.o'), isNotNull);
+      expect(Validators.username('jesse o'), isNotNull);
+      expect(Validators.username('admin'), isNotNull, reason: 'reserved');
+      expect(Validators.username('jesse_o'), isNull);
+      expect(Validators.username('  @Jesse_O '), isNull);
+    });
+
+    test('usernames are stored lowercase without @ or spaces', () {
+      expect(Validators.normalizeUsername('  @Jesse_O '), 'jesse_o');
     });
 
     test('post fields have limits that match firestore.rules', () {
