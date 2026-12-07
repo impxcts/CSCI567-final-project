@@ -19,7 +19,7 @@ void main() {
   late FakeMapsRepository maps;
 
   GroupDetailsViewModel makeVm({required String userId, DateTime? now}) {
-    auth = FakeAuthRepository(AppUser(id: userId, displayName: 'Test'));
+    auth = FakeAuthRepository(AppUser(id: userId, username: 'test'));
     return GroupDetailsViewModel(
       groupId: 'g1',
       auth: auth,
