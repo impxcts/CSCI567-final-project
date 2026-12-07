@@ -20,7 +20,7 @@ Built by Jesse Ortiz for CSCI 567 at California State University, Chico. StudySp
 
 ## Features
 
-- **Accounts:** sign up with a unique username, log in with your email, reset your password, and keep a list of your classes. Your username is the only name anyone else sees, and your Account page shows your account ID.
+- **Accounts:** sign up with your @csuchico.edu email and a unique username, log in with your email, reset your password, and keep a list of your classes. Your username is the only name anyone else sees, and your Account page shows your account ID.
 - **Live feed:** new posts, joins and check-ins show up instantly. Filter to your classes, sort by soonest or nearest.
 - **Posting:** class, topic, campus spot, date, time and notes, with quick picks from your classes and "Use the spot I'm closest to".
 - **Joining:** request, cancel, or leave. Organizers accept or decline.
@@ -66,7 +66,7 @@ lib/
   utils/                     Result, Command, AppException, geo, validators
 test/
   fakes/                     In-memory repositories for testing
-  utils/ domain/ data/ ui/   64 tests, none of which need Firebase
+  utils/ domain/ data/ ui/   65 tests, none of which need Firebase
 ```
 
 ## Built with
@@ -91,13 +91,13 @@ flutter test
 flutter run -d chrome
 ```
 
-Sign up with a username, any email and a password to get started. This uses the shared demo project, so please don't post anything personal. If you're building on StudySpot, set up your own Firebase project (below).
+Sign up with your @csuchico.edu email, a username and a password to get started. Other email addresses are refused, both in the app and by the Firestore rules. This uses the shared demo project, so please don't post anything personal. If you're building on StudySpot, set up your own Firebase project (below).
 
 ### Using your own Firebase project instead
 
 You'll also need the [Firebase CLI](https://firebase.google.com/docs/cli).
 
-1. In the [Firebase console](https://console.firebase.google.com/), create a project and turn on **Authentication** (Email/Password) and **Firestore Database**.
+1. In the [Firebase console](https://console.firebase.google.com/), create a project and turn on **Authentication** (Email/Password) and **Firestore Database**. To use StudySpot for a different school, change `schoolDomain` in `lib/utils/validators.dart` and the matching domain in `firestore.rules`.
 2. Point the app at it. This replaces `lib/firebase_options.dart`:
    ```bash
    firebase login

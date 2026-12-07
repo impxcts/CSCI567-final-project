@@ -85,7 +85,8 @@ class _LoginScreenState extends State<LoginScreen>
                           autofillHints: const [AutofillHints.email],
                           textInputAction: TextInputAction.next,
                           decoration: const InputDecoration(
-                            labelText: 'Email',
+                            labelText: 'Chico State email',
+                            hintText: 'you@csuchico.edu',
                             prefixIcon: Icon(Icons.email_outlined),
                             border: OutlineInputBorder(),
                           ),

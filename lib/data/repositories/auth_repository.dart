@@ -88,7 +88,17 @@ class FirebaseAuthRepository extends AuthRepository {
   // so the app doesn't briefly ask for a username mid sign-up.
   bool _signingUp = false;
 
-  void _onUserChanged(User? user) {
+  void _onUserChanged(User? signedInUser) {
+    // An account with another email (made before this rule, or outside the
+    // app) is signed straight back out. The rules would refuse its data anyway.
+    final User? user;
+    if (signedInUser != null && !Validators.isSchoolEmail(signedInUser.email)) {
+      unawaited(_auth.signOut());
+      user = null;
+    } else {
+      user = signedInUser;
+    }
+
     if (user?.uid != _watchedUid) {
       _profileSubscription?.cancel();
       _profileSubscription = null;
@@ -117,7 +127,10 @@ class FirebaseAuthRepository extends AuthRepository {
 
   @override
   AccountStatus get status {
-    if (_auth.currentUser == null) return AccountStatus.signedOut;
+    final user = _auth.currentUser;
+    if (user == null || !Validators.isSchoolEmail(user.email)) {
+      return AccountStatus.signedOut;
+    }
     if (_signingUp || !_profileLoaded) return AccountStatus.loading;
     if (_username == null) return AccountStatus.needsUsername;
     return AccountStatus.ready;
@@ -144,7 +157,12 @@ class FirebaseAuthRepository extends AuthRepository {
     required String email,
     required String password,
   }) =>
-      guard(() => _auth.signIn(email.trim(), password));
+      guard(() async {
+        if (!Validators.isSchoolEmail(email)) {
+          throw AppException.schoolEmailOnly;
+        }
+        await _auth.signIn(email.trim(), password);
+      });
 
   @override
   Future<Result<void>> signUp({
@@ -153,6 +171,11 @@ class FirebaseAuthRepository extends AuthRepository {
     required String password,
   }) =>
       guard(() async {
+        // Checked before anything else, so no account is ever created for
+        // another email.
+        if (!Validators.isSchoolEmail(email)) {
+          throw AppException.schoolEmailOnly;
+        }
         final name = Validators.normalizeUsername(username);
         // Check first, so no account gets created for a taken username.
         if (await _profiles.usernameExists(name)) {
@@ -189,8 +212,12 @@ class FirebaseAuthRepository extends AuthRepository {
   }
 
   @override
-  Future<Result<void>> sendPasswordReset(String email) =>
-      guard(() => _auth.sendPasswordReset(email.trim()));
+  Future<Result<void>> sendPasswordReset(String email) => guard(() async {
+        if (!Validators.isSchoolEmail(email)) {
+          throw AppException.schoolEmailOnly;
+        }
+        await _auth.sendPasswordReset(email.trim());
+      });
 
   @override
   Future<Result<void>> signOut() => guard(_auth.signOut);

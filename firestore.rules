@@ -9,8 +9,13 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Signed in with a Chico State email. Every rule below uses this, so an
+    // account with any other email can't read or write anything, even with
+    // a modified app. Same domain as lib/utils/validators.dart.
     function signedIn() {
-      return request.auth != null;
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email.lower().matches('.*@csuchico[.]edu$');
     }
 
     function groupDoc(groupId) {

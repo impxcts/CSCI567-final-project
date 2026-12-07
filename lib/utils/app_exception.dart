@@ -13,6 +13,9 @@ class AppException implements Exception {
   static const signedOut =
       AppException('Your session expired. Please log in again.');
 
+  static const schoolEmailOnly = AppException(
+      'StudySpot is only for Chico State. Use your @csuchico.edu email.');
+
   static const usernameTaken =
       AppException('That username is taken. Try another one.');
 
