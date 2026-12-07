@@ -16,7 +16,7 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen>
     with CommandFeedback<SignUpScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
@@ -30,7 +30,7 @@ class _SignUpScreenState extends State<SignUpScreen>
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _usernameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmController.dispose();
@@ -46,7 +46,7 @@ class _SignUpScreenState extends State<SignUpScreen>
   void _submit(SignUpViewModel vm) {
     if (!_formKey.currentState!.validate()) return;
     vm.signUp.execute((
-      name: _nameController.text,
+      username: _usernameController.text,
       email: _emailController.text,
       password: _passwordController.text,
     ));
@@ -76,15 +76,18 @@ class _SignUpScreenState extends State<SignUpScreen>
                           'Join StudySpot to find and post study groups.'),
                       const SizedBox(height: 24),
                       TextFormField(
-                        controller: _nameController,
-                        textCapitalization: TextCapitalization.words,
-                        autofillHints: const [AutofillHints.name],
+                        controller: _usernameController,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        autofillHints: const [AutofillHints.newUsername],
                         decoration: const InputDecoration(
-                          labelText: 'Name',
-                          prefixIcon: Icon(Icons.person_outline),
+                          labelText: 'Username',
+                          helperText: 'The only name others see. '
+                              'Letters, numbers and _',
+                          prefixIcon: Icon(Icons.alternate_email),
                           border: OutlineInputBorder(),
                         ),
-                        validator: Validators.name,
+                        validator: Validators.username,
                       ),
                       gap,
                       TextFormField(
@@ -93,6 +96,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                         autofillHints: const [AutofillHints.email],
                         decoration: const InputDecoration(
                           labelText: 'Email',
+                          helperText: 'For logging in. Never shown to anyone.',
                           prefixIcon: Icon(Icons.email_outlined),
                           border: OutlineInputBorder(),
                         ),

@@ -3,8 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../data/repositories/auth_repository.dart';
+import '../ui/account/view_models/account_view_model.dart';
+import '../ui/account/widgets/account_screen.dart';
+import '../ui/auth/view_models/choose_username_view_model.dart';
 import '../ui/auth/view_models/login_view_model.dart';
 import '../ui/auth/view_models/sign_up_view_model.dart';
+import '../ui/auth/widgets/choose_username_screen.dart';
+import '../ui/auth/widgets/loading_screen.dart';
 import '../ui/auth/widgets/login_screen.dart';
 import '../ui/auth/widgets/sign_up_screen.dart';
 import '../ui/check_in/view_models/check_in_view_model.dart';
@@ -26,17 +31,40 @@ import 'routes.dart';
 /// it (cancelling its live Firestore listeners) when the screen closes.
 ///
 /// The redirect replaces AuthGate: whenever [auth] changes, go_router
-/// re-checks it, so signing out anywhere returns to login.
+/// re-checks it, so signing out anywhere returns to login, and an account
+/// without a username can't get past the "Pick a username" screen.
 GoRouter createRouter(AuthRepository auth) {
   return GoRouter(
     initialLocation: Routes.feed,
     refreshListenable: auth,
     redirect: (context, state) {
-      final onAuthScreen = state.matchedLocation == Routes.login ||
-          state.matchedLocation == Routes.signUp;
-      if (!auth.isSignedIn && !onAuthScreen) return Routes.login;
-      if (auth.isSignedIn && onAuthScreen) return Routes.feed;
-      return null;
+      final here = state.matchedLocation;
+      final onAuthScreen = here == Routes.login || here == Routes.signUp;
+      final onSetupScreen =
+          here == Routes.chooseUsername || here == Routes.loading;
+
+      switch (auth.status) {
+        case AccountStatus.signedOut:
+          return onAuthScreen ? null : Routes.login;
+        case AccountStatus.loading:
+          // Stay on login/sign-up (their button shows a spinner). Anywhere
+          // else, wait on the loading screen and come back afterwards.
+          if (onAuthScreen || here == Routes.loading) return null;
+          return Uri(
+            path: Routes.loading,
+            queryParameters: {'from': state.uri.toString()},
+          ).toString();
+        case AccountStatus.needsUsername:
+          return here == Routes.chooseUsername ? null : Routes.chooseUsername;
+        case AccountStatus.ready:
+          if (onAuthScreen || onSetupScreen) {
+            final from = state.uri.queryParameters['from'];
+            final safe =
+                from != null && from.startsWith('/') && !from.startsWith('//');
+            return safe ? from : Routes.feed;
+          }
+          return null;
+      }
     },
     routes: [
       GoRoute(
@@ -51,6 +79,24 @@ GoRouter createRouter(AuthRepository auth) {
         builder: (context, state) => ChangeNotifierProvider(
           create: (context) => SignUpViewModel(auth: context.read()),
           child: const SignUpScreen(),
+        ),
+      ),
+      GoRoute(
+        path: Routes.chooseUsername,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (context) => ChooseUsernameViewModel(auth: context.read()),
+          child: const ChooseUsernameScreen(),
+        ),
+      ),
+      GoRoute(
+        path: Routes.loading,
+        builder: (context, state) => const LoadingScreen(),
+      ),
+      GoRoute(
+        path: Routes.account,
+        builder: (context, state) => ChangeNotifierProvider(
+          create: (context) => AccountViewModel(auth: context.read()),
+          child: const AccountScreen(),
         ),
       ),
       GoRoute(
