@@ -95,8 +95,10 @@ class _SignUpScreenState extends State<SignUpScreen>
                         keyboardType: TextInputType.emailAddress,
                         autofillHints: const [AutofillHints.email],
                         decoration: const InputDecoration(
-                          labelText: 'Email',
-                          helperText: 'For logging in. Never shown to anyone.',
+                          labelText: 'Chico State email',
+                          hintText: 'you@csuchico.edu',
+                          helperText: 'Must end in @csuchico.edu. For logging '
+                              'in only, never shown to anyone.',
                           prefixIcon: Icon(Icons.email_outlined),
                           border: OutlineInputBorder(),
                         ),

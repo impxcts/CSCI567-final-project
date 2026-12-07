@@ -3,6 +3,15 @@
 class Validators {
   static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
+  /// StudySpot is only for Chico State students. The same domain is checked
+  /// in firestore.rules, which is what actually keeps other accounts out.
+  static const schoolDomain = 'csuchico.edu';
+
+  /// True for "name@csuchico.edu" in any capitalization. Look-alikes such as
+  /// "name@notcsuchico.edu" or "name@csuchico.edu.example.com" don't count.
+  static bool isSchoolEmail(String? value) =>
+      (value ?? '').trim().toLowerCase().endsWith('@$schoolDomain');
+
   // Limits match firestore.rules, so the server never rejects a post
   // that the form allowed.
   static const maxClassCodeLength = 20;
@@ -59,6 +68,7 @@ class Validators {
     final v = (value ?? '').trim();
     if (v.isEmpty) return 'Enter your email';
     if (!_emailPattern.hasMatch(v)) return 'Enter a valid email';
+    if (!isSchoolEmail(v)) return 'Use your @$schoolDomain email';
     return null;
   }
 
